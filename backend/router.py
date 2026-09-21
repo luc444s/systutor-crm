@@ -71,6 +71,8 @@ from plugins.crm.backend.services.commercial import (
     update_commercial_assignment,
 )
 from plugins.crm.backend.services.customers import (
+    _build_fiscal_address_summary,
+    _build_locality_summary,
     create_customer,
     get_customer,
     list_customers,
@@ -154,6 +156,8 @@ def _serialize_customer(customer: CrmCustomer) -> CustomerRead:
         cash_criterion_applicable=customer.cash_criterion_applicable,
         is_active=customer.is_active,
         fiscal_address_id=customer.fiscal_address_id,
+        fiscal_address_summary=_build_fiscal_address_summary(customer),
+        locality_summary=_build_locality_summary(customer),
         created_at=customer.created_at,
         updated_at=customer.updated_at,
         economic_activity_code=customer.economic_activity_code,
@@ -299,6 +303,8 @@ def get_customers(
                 cash_criterion_applicable=item.cash_criterion_applicable,
                 is_active=item.is_active,
                 fiscal_address_id=item.fiscal_address_id,
+                fiscal_address_summary=_build_fiscal_address_summary(item),
+                locality_summary=_build_locality_summary(item),
                 created_at=item.created_at,
                 updated_at=item.updated_at,
             )

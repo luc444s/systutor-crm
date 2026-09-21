@@ -393,33 +393,38 @@ def _validate_customer_payload(
 
 
 def _build_fiscal_address_summary(customer: CrmCustomer) -> str | None:
-    if customer.fiscal_address_id is None:
+    address = _preferred_billing_address(customer)
+    if address is None:
         return None
-    for address in customer.addresses:
-        if address.id == customer.fiscal_address_id:
-            parts = [address.line1]
-            if address.district:
-                parts.append(address.district)
-            elif address.city:
-                parts.append(address.city)
-            return ", ".join(parts)
-    return None
+    parts = [address.line1]
+    if address.district:
+        parts.append(address.district)
+    elif address.city:
+        parts.append(address.city)
+    return ", ".join(parts)
 
 
 def _build_locality_summary(customer: CrmCustomer) -> str | None:
-    preferred = None
-    if customer.fiscal_address_id is not None:
-        preferred = next(
-            (address for address in customer.addresses if address.id == customer.fiscal_address_id),
-            None,
-        )
-    address = preferred or next(iter(customer.addresses), None)
+    address = _preferred_billing_address(customer)
     if address is None:
         return None
     for value in (address.district, address.city, address.state):
         if value:
             return value
     return None
+
+
+def _preferred_billing_address(customer: CrmCustomer):
+    active_addresses = [address for address in customer.addresses if address.is_active]
+    if customer.fiscal_address_id is not None:
+        fiscal = next((address for address in active_addresses if address.id == customer.fiscal_address_id), None)
+        if fiscal is not None:
+            return fiscal
+    for address_type in ("FISCAL", "COMERCIAL"):
+        address = next((item for item in active_addresses if item.address_type == address_type), None)
+        if address is not None:
+            return address
+    return next(iter(active_addresses), None)
 
 
 def _ensure_customer_can_be_disabled(db: Session, *, customer_id: str) -> None:

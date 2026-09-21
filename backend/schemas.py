@@ -377,6 +377,8 @@ class CustomerListItemRead(BaseModel):
     cash_criterion_applicable: bool
     is_active: bool
     fiscal_address_id: str | None
+    fiscal_address_summary: str | None
+    locality_summary: str | None
     created_at: datetime
     updated_at: datetime
 

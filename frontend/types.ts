@@ -123,6 +123,7 @@ export type CustomerListItem = {
   id: string;
   legal_name: string;
   commercial_name: string | null;
+  display_name: string;
   external_code: string | null;
   document_type_code: string;
   document_number: string;
@@ -141,6 +142,8 @@ export type CustomerListItem = {
   cash_criterion_applicable: boolean;
   is_active: boolean;
   fiscal_address_id: string | null;
+  fiscal_address_summary: string | null;
+  locality_summary: string | null;
   created_at: string;
   updated_at: string;
 };
