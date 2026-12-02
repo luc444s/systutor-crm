@@ -13,8 +13,7 @@ import {
   listCustomerPricingTerms,
   updateCustomerPricingTerm,
 } from "../api";
-import { listAllProducts } from "../../../productos/frontend/api";
-import type { ProductListItem } from "../../../productos/frontend/types";
+import { listAllProducts, type ProductListItem } from "../../../../apps/web/src/shared/catalogFree";
 import type { CustomerPricingTerm, CustomerPricingTermPayload } from "../types";
 
 type PricingTermsSectionProps = {
